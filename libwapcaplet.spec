@@ -1,6 +1,6 @@
 #
 # Conditional build:
-%bcond_without	static_libs	# don't build static library
+%bcond_without	static_libs	# static library
 
 Summary:	String internment library
 Summary(pl.UTF-8):	Biblioteka do więzienia łańcuchów znaków
@@ -9,9 +9,9 @@ Version:	0.4.4
 Release:	1
 License:	MIT
 Group:		Libraries
-Source0:	http://download.netsurf-browser.org/libs/releases/%{name}-%{version}-src.tar.gz
+Source0:	https://download.netsurf-browser.org/libs/releases/%{name}-%{version}-src.tar.gz
 # Source0-md5:	165c82cabf754419251249fe69f230f9
-URL:		http://www.netsurf-browser.org/projects/libwapcaplet/
+URL:		https://www.netsurf-browser.org/projects/libwapcaplet/
 BuildRequires:	netsurf-buildsystem >= 1.11
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -31,7 +31,7 @@ być używana w innych programach na licencji MIT.
 Summary:	libwapcaplet library headers
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libwapcaplet
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 This package contains the include files and other resources you can
@@ -45,7 +45,7 @@ swoich programach.
 Summary:	libwapcaplet static library
 Summary(pl.UTF-8):	Statyczna biblioteka libwapcaplet
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 This is package with static libwapcaplet library.
@@ -109,12 +109,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc COPYING README
-%attr(755,root,root) %{_libdir}/libwapcaplet.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libwapcaplet.so.0
+%{_libdir}/libwapcaplet.so.*.*.*
+%ghost %{_libdir}/libwapcaplet.so.0
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libwapcaplet.so
+%{_libdir}/libwapcaplet.so
 %{_includedir}/libwapcaplet
 %{_pkgconfigdir}/libwapcaplet.pc
 
